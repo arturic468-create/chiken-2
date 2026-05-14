@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ breed.name }} - Яичные породы кур{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <img src="{{ breed.image_url }}" class="img-fluid rounded" alt="{{ breed.name }}">
+    </div>
+    <div class="col-md-8">
+        <h1>{{ breed.name }}</h1>
+        <p><strong>Происхождение:</strong> {{ breed.origin }}</p>
+        <p><strong>Яйценоскость:</strong> {{ breed.egg_production }} яиц в год</p>
+        <p><strong>Средний вес яйца:</strong> {{ breed.egg_weight }} г</p>
+        <p>{{ breed.description }}</p>
+        <a href="/" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</div>
+{% endblock %}

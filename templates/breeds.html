@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Список пород{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Список яичных пород кур</h2>
+
+    {% if breeds %}
+        {% for breed in breeds %}
+            <div class="breed-card mb-3 p-3 border rounded">
+                <h3>{{ breed.name }}</h3>
+                <p><strong>Происхождение:</strong> {{ breed.origin }}</p>
+                <p><strong>Яйценоскость:</strong> {{ breed.egg_production }} яиц/год</p>
+                <p><strong>Вес яйца:</strong> {{ breed.egg_weight }} г</p>
+                <p>{{ breed.description }}</p>
+                {% if breed.image_url %}
+                    <img src="{{ breed.image_url }}" alt="{{ breed.name }}"
+                 class="img-fluid rounded" style="max-width: 200px;">
+        {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Пока нет добавленных пород. <a href="{{ url_for('add_breed') }}" class="btn btn-outline-primary">Добавьте первую!</a></p>
+    {% endif %}
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Добро пожаловать на сайт о яичных породах кур!</h2>
+    <p>Здесь вы найдёте информацию о различных породах кур, их яйценоскости и особенностях.</p>
+    <a href="{{ url_for('breeds') }}" class="btn btn-primary">Посмотреть породы</a>
+</div>
+{% endblock %}
